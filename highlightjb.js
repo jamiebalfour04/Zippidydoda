@@ -1,4 +1,13 @@
 function highlight(input, highlights, symbols, callback){
+  input = String(input == null ? "" : input);
+  /* YASS variables are discovered from assignments first, then reused below. */
+  const assignedVariables = new Set();
+  const assignmentPattern = /(?:^|\n|\b(?:let|var)\s+)(\$?[A-Za-z_][A-Za-z0-9_$]*)\s*=+/g;
+  let assignment;
+  while((assignment = assignmentPattern.exec(input))) assignedVariables.add(assignment[1]);
+  function escapeHtml(value){
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
   function eatSpace(){
     while((input[pc] == " " || input[pc] == "\n") && pc < input.length){
       if(input[pc] == '\n'){
@@ -109,7 +118,7 @@ function highlight(input, highlights, symbols, callback){
   }
 
   function matchesVariable(word){
-    return (/^(\$_?[A-z][A-z0-9]*?)$/.test(word));
+    return assignedVariables.has(word);
   }
 
   var output = "";
@@ -139,7 +148,7 @@ function highlight(input, highlights, symbols, callback){
         if(w != ""){
 
           if(matchesVariable(w)){
-            w = '<span class="var">' + w + '</span>';
+            w = '<span class="var">' + escapeHtml(w) + '</span>';
           }
           //Output what's there already
           output += w;
@@ -182,10 +191,8 @@ function highlight(input, highlights, symbols, callback){
           tmpStr += input[i];
           i++;
         }
-        console.log(tmpStr);
-
         if(matchesVariable(tmpStr)){
-          output += '<span class="var">' + tmpStr + '</span>';
+          output += '<span class="var">' + escapeHtml(tmpStr) + '</span>';
           pc = i-1;
         }
       } else{
@@ -193,18 +200,16 @@ function highlight(input, highlights, symbols, callback){
         w += input[pc];
         //We can find a word such as a function when we hit a space, special char or a new line
         if(matchBreakSymbols(pc+1, symbols) || input[pc+1] == " " || input[pc+1] == "\n"){
-          console.log(w);
           var found = false;
           highlights.forEach(function(i){
             if(matchesWord(w, i.items)){
-              w = '<span class="'+i.class+'">' + w +  '</span>';
+              w = '<span class="'+i.class+'">' + escapeHtml(w) +  '</span>';
               output += w;
               found = true;
               w = "";
               return;
             }
           });
-          console.log(w);
           if(!found){
             output += w;
             w = "";
