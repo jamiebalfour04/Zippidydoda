@@ -1,8 +1,8 @@
 {
-  "symbols" : ["->", "&&", "&", "||", "??", "?", "(", ")", "{", "}", "[", "]", ",", "+", "-", "*", "/", "^", ">=", "<=", ">", "<", "=", ";", ":", ".", "!"],
+  "symbols" : ["=>", "->", "::", "&&", "&", "||", "??", "?", "(", ")", "{", "}", "[", "]", ",", "+", "-", "*", "/", "%", "^", ">=", "<=", ">", "<", "=", ";", ":", ".", "!"],
   "keywords" : [
     {
-      "items" : ["define", "function", "end", "if", "then", "else", "elseif", "for", "each", "while", "public", "private", "return", "true", "false", "structure", "class", "new", "as", "this", "to", "in", "includes", "import", "require", "let", "var", "label", "goto", "break", "aliases", "try", "catch", "on_error", "switch", "match", "case", "is", "otherwise", "default", "when", "create", "record", "namespace", "module", "label", "goto"],
+      "items" : ["define", "function", "end", "if", "then", "else", "elseif", "for", "each", "while", "public", "private", "static", "return", "true", "false", "null", "undefined", "structure", "class", "interface", "implements", "inherits", "new", "as", "this", "to", "in", "includes", "import", "require", "let", "var", "label", "goto", "break", "aliases", "try", "catch", "on_error", "switch", "match", "case", "is", "otherwise", "default", "when", "create", "record", "namespace", "module", "test", "check"],
       "class" : "keyword"
     },
     {
@@ -10,7 +10,7 @@
       "class" : "function"
     },
     {
-      "items" : ["@author", "@date", "@doc", "string", "number", "boolean", "object", "function", "list", "mixed", "_construct", "_compare", "_to_string"],
+      "items" : ["@author", "@date", "@doc", "string", "number", "boolean", "object", "function", "list", "map", "mixed", "any", "void", "null", "undefined", "_construct", "_compare", "_to_string"],
       "class" : "type"
     }
   ]
